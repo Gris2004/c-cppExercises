@@ -1,11 +1,12 @@
-#include<utils.h>
+#include "utils.h"
 
-int[3] menu()
+int* menu()
 {
     int option;
     int pulse, subdivisions, bpm;
     printf("1 = Rythm  2 = Exit");
-    
+    scanf("%d", &option)
+
     if(option == 1)
     {
         printf("digit the pulse of the rythm: ");
@@ -15,7 +16,7 @@ int[3] menu()
         scanf("%d", &subdivisions);
 
         printf("digit the beats per minute");
-        scanf("%d", bpm);
+        scanf("%d", &bpm);
 
         return {pulse, subdivisions, bpm};
     }
@@ -38,14 +39,15 @@ void makeRythm(int pulse, int subdivisions, int bpm)
     while(true)
     {
         printf("compass %d - note %d \n", compass, note);
-        sleep(silence);
         note++;
         if(note == subdivisions)
         {
             note = 1;
             compass++;
         }
-        if(compasss == pulse)
+        if(compass == pulse)
             compass = 0;
+
+        sleep(silence);
     }
 }
