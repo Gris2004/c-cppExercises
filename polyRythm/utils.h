@@ -6,13 +6,10 @@
 #include<unistd.h>
 #include<stdbool.h>
 
-typedef struct {
-    int pulse;
-    int subdivisions;
-    int bpm;
-}
+struct _rythmStruct;
+typedef struct _rythmStruct rs;
 
-int* menu();
-void makeRythm(int pulse, int subdivisions, int bpm);
+void menu(rs rythmKeyboard);
+void makeRythm(rs rythm);
 
 #endif

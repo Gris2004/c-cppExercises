@@ -1,38 +1,43 @@
 #include "utils.h"
 
-int* menu()
+struct _rythmStruct
+{
+    int pulse;
+    int subdivisions;
+    int bpm;
+};
+
+void menu(rs rythmKeyboard)
 {
     int option;
     int pulse, subdivisions, bpm;
     printf("1 = Rythm  2 = Exit");
-    scanf("%d", &option)
+    scanf("%d", &option);
 
     if(option == 1)
     {
         printf("digit the pulse of the rythm: ");
-        scanf("%d", &pulse);
+        scanf("%d", &rsKeyboard.pulse);
 
         printf("digit the subdivisions (notes in each pulse): ");
-        scanf("%d", &subdivisions);
+        scanf("%d", &rsKeyboard.subdivisions);
 
         printf("digit the beats per minute");
-        scanf("%d", &bpm);
-
-        return {pulse, subdivisions, bpm};
+        scanf("%d", &rsKeyboard.bpm);
     }
     else if (option == 2)
     {
         printf("see ya!");
-        return {};
+        return;
     }
     else
     {
         printf("invalid option");
-        return {};
+        return;
     }
 }
 
-void makeRythm(int pulse, int subdivisions, int bpm)
+void makeRythm(rs rythm);
 {
     int note, compass;
     float silence = bpm / subdivisions;

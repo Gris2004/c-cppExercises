@@ -2,6 +2,6 @@
 
 int main()
 {
-    makeRythm(4, 4, 120);
+    rs structure;
     return 0;
 }
