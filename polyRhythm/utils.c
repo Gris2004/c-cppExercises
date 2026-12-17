@@ -34,7 +34,27 @@ struct RhythmStruct menu()
     {
         printf("see ya\n");
         //a void RhythmStruct
-        struct RhythmStruct rsVoid;
+        struct RhythmStruct rsVoid = { 0, 0, 0, 0.0 };
         return rsVoid;
     }
-};
+}
+
+//Function: rythmLog
+//Type: void
+//Params: struct RhythmStruct
+//takes the RhythmStruct and write in real time
+//Minute: count the minute
+//seccond: count the secconds, when seconds is > 60 is resetted
+//beat: count the beats in a second
+//pulse: divides the bpm between pulse value and use the result to know when play
+//subdivision: the result of the pulse is divided betwen the subdivison value to konw when play
+void rhythmLog(struct RhythmStruct rs)
+{
+    //a structure with 0's for know if ther isn't nothing
+        struct RhythmStruct rsVoid = { 0, 0, 0, 0.0 };
+        if(rs.pulse == 0 && rs.subdivisions == 0 && rs.bpm == 0 && rs.bps == 0.0)
+        {
+            printf("you have a void rhythm\n");
+            return;
+        }
+}
