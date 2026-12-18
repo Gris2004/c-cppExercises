@@ -2,7 +2,8 @@
 #define UTILS_H
 
 #include<stdio.h>
-#include<unistd.h>
+#include<stdbool.h>
+#include<time.h>
 
 //structs
 //RhythmStruct

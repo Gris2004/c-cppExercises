@@ -57,4 +57,27 @@ void rhythmLog(struct RhythmStruct rs)
             printf("you have a void rhythm\n");
             return;
         }
+
+        struct timespec ts;
+        ts.tv_sec = 0;
+        ts.tv_nsec = rs.bps * 1000000000L;
+
+
+        printf("pulse: %d\nsubdivisions: %d\nbpm: %d\nbps: %.2lf\n", rs.pulse, rs.subdivisions, rs.bpm, rs.bps);
+        while(true)
+        {
+            //print the pulse counter
+            for(int x = 1; x <= rs.pulse; x++)
+            {
+                printf("pulse: %d\n", x);
+                
+                //print the subdivisions counter
+                for(int y = 1; y <= rs.subdivisions; y++)
+                {
+                    printf("    subdivison: %d\n", y);
+                    nanosleep(&ts, NULL);
+                }
+            }
+        }
+
 }
